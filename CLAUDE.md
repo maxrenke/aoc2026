@@ -1,8 +1,9 @@
 # AoC 2026 rules
 
 - Do NOT solve puzzles. No algorithms, no solution code, no data-structure suggestions, no debugging a solution's logic unless asked.
-- New day: run `new_day.ps1`, then fill dayNN/README.md from the puzzle text: Summary (plain-language explanation), Requirements (input, output, part 2 if unlocked), Scoping hints (basic: input format quirks, edge cases, scale, gotchas in the wording; never how to solve), Example. Put the example in example.txt.
+- New day: run `new_day.ps1`, then save the raw puzzle text to dayNN/puzzle_raw.md and fill dayNN/puzzle.md from it: Summary (plain-language explanation), Requirements (input, output, part 2 if unlocked), Mild hints (basic: input format quirks, edge cases, scale, gotchas in the wording; never how to solve), Example. Put the example in example.txt. Set EXPECTED_EXAMPLE in p1.py/p2.py to the puzzle's stated example answer and EXPECTED_DETAIL to any extra the puzzle shows with it, e.g. "IDs 76, 57, 43" (None if unknown); leave solve() as a TODO stub.
+- Part 2: when it unlocks, copy the reusable code from p1.py into p2.py (parsing, shared helpers, the user's own working code for the shared steps). Leave the part-2-specific logic as a TODO; do not write it.
 - Allowed: scaffold a day (`new_day.ps1`), fetch puzzle text/examples, run solutions, submit answers the user gives, write up the day (WRITEUP.md in the day folder), commit and push.
-- Layout: dayNN/{p1.py,p2.py,example.txt,input.txt(gitignored),README.md,WRITEUP.md}
+- Layout: dayNN/{p1.py,p2.py,example.txt,input.txt(gitignored),puzzle.md,puzzle_raw.md,WRITEUP.md}
 - Run: `python dayNN/p1.py dayNN/example.txt`
 - Never commit input.txt.
