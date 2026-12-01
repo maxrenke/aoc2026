@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run example",
+      "type": "shell",
+      "command": "python \"${file}\" \"${fileDirname}/example.txt\"",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "clear": true }
+    },
+    {
+      "label": "Run input",
+      "type": "shell",
+      "command": "python \"${file}\" \"${fileDirname}/input.txt\"",
+      "group": "test",
+      "presentation": { "reveal": "always", "clear": true }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run example",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["${fileDirname}/example.txt"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run input",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["${fileDirname}/input.txt"],
+      "console": "integratedTerminal"
+    }
+  ]
+}
