@@ -1,7 +1,7 @@
 import sys
 
-EXPECTED_EXAMPLE = 32  # answer the puzzle gives for example.txt
-EXPECTED_DETAIL = None  # optional extra the puzzle shows, e.g. "IDs 76, 57, 43"
+EXPECTED_EXAMPLE = 32  # answer the puzzle gives for example_p2.txt
+EXPECTED_DETAIL = "rrbbyy"  # optional extra the puzzle shows, e.g. "IDs 76, 57, 43"
 
 file_name = sys.argv[1] if len(sys.argv) > 1 else "input.txt"
 
@@ -13,27 +13,50 @@ map = {c: i for i, c in enumerate(cycle)}
 #print(f"cycle: {cycle}, map: {map}")
 
 start_pos = 0
+EXTRA_EXPECTED = [33, 55, 103]  # per line of examples_extra_p2.txt
 
 def solve(lines):
     total_traveled = 0
+    rearranged = ""
     # reused from p1: distance counting
     #print("lines:", lines)
     for line in lines:
-        # TODO: rearrange line here (what differs from p1)
+        # build the rearranged program from line (what differs from p1)
+        copy = line
+        rebuilt = ""
+        pos = start_pos
+        for c in line:
+            max_dist = 0
+            best_color = c
+            for color in copy:
+                # same color is a full lap, not 0
+                dist = (map[color] - pos) % len(cycle) or len(cycle)
+                if dist > max_dist:
+                    max_dist = dist
+                    best_color = color
+        #print(f"line: {line}, rearranged: {rearranged}")  
+            rebuilt = rebuilt + best_color
+            copy = copy.replace(best_color, "", 1)
+            pos = map[best_color]
+
+        rearranged = rebuilt
         current_pos = start_pos
         traveled = 0
-        for c in range(len(line)):
+        for c in range(len(rearranged)):
             # go from current to c
-            if current_pos == map[line[c]]:
-                #print(f"c: {line[c]}, travefdsafdasled: {traveled}")
+            if current_pos == map[rearranged[c]]:
+                #print(f"c: {rearranged[c]}, travefdsafdasled: {traveled}")
                 traveled += len(cycle)
                 continue
-            while( current_pos != map[line[c]]):
+            while( current_pos != map[rearranged[c]]):
                 current_pos = (current_pos + 1) % len(cycle)
                 traveled += 1
                 #print(f"current_pos: {current_pos}, current_color: {cycle[current_pos]}")
         #print(f"line: {line}, traveled: {traveled}")
         total_traveled += traveled
+    # the rearranged program is only a useful detail for single-line files
+    if len(lines) == 1:
+        return total_traveled, rearranged
     return total_traveled
 
 
@@ -44,3 +67,7 @@ if file_name.endswith("example_p2.txt") and EXPECTED_EXAMPLE is not None:
     exp = f"{EXPECTED_EXAMPLE}" + (f" ({EXPECTED_DETAIL})" if EXPECTED_DETAIL else "")
     print(f"expected: {exp}")
     print("example OK" if answer == EXPECTED_EXAMPLE and (EXPECTED_DETAIL is None or detail == EXPECTED_DETAIL) else "example MISMATCH")
+if file_name.endswith("examples_extra_p2.txt"):
+    for line, expected in zip(lines, EXTRA_EXPECTED):
+        got = solve([line])[0]
+        print(f"{line}: {got} (expected {expected}) {'OK' if got == expected else 'MISMATCH'}")
