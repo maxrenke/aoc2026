@@ -1,10 +1,8 @@
 import sys
-from collections import Counter
-from heapq import nsmallest
-from math import prod
+import heapq
 
 EXPECTED_EXAMPLE = 193050  # answer the puzzle gives for example.txt
-EXPECTED_DETAIL = "IDs 78, 55, 45"  # same IDs as the puzzle (45, 78, 55), printed in descending order
+EXPECTED_DETAIL = "IDs 78, 55, 45"  # optional extra the puzzle shows, e.g. "IDs 76, 57, 43"
 
 file_name = sys.argv[1] if len(sys.argv) > 1 else "input.txt"
 
@@ -13,11 +11,15 @@ with open(file_name) as f:
 
 
 def solve(lines):
-    counts = Counter(lines)
-    # 3 smallest counts; ties go to first-seen, same as a stable sort
-    bottom = nsmallest(3, counts, key=counts.get)
-    ids = sorted(map(int, bottom), reverse=True)
-    return prod(ids), "IDs " + ", ".join(map(str, ids))
+    numbers = [int(line) for line in lines]
+    hashmap = {}
+    for number in numbers:
+        hashmap[number] = hashmap.get(number, 0) + 1
+    # bottom 3 by count without sorting every distinct id
+    hashmap = heapq.nsmallest(3, hashmap.items(), key=lambda x: x[1])
+    #print(f"debug hashmap: {hashmap}")
+    top_ids = sorted((item[0] for item in hashmap), reverse=True)
+    return top_ids[0] * top_ids[1] * top_ids[2], f"IDs {top_ids[0]}, {top_ids[1]}, {top_ids[2]}"
 
 
 result = solve(lines)
