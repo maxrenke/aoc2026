@@ -17,6 +17,10 @@ def solve(lines):
         hashmap[number] = hashmap.get(number, 0) + 1
     # TODO: your logic here (what differs from p1)
     # return answer, or (answer, detail) to also show the intermediate result
+    hashmap = sorted(hashmap.items(), key=lambda x: x[1], reverse=False) #other ordering
+    print(f"debug hashmap: {hashmap}")
+    top_ids = sorted((item[0] for item in hashmap[:3]), reverse=True)
+    return top_ids[0] * top_ids[1] * top_ids[2], f"IDs {top_ids[0]}, {top_ids[1]}, {top_ids[2]}"
     return None
 
 

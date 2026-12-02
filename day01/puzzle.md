@@ -35,3 +35,6 @@ Day 1: Dusty Shed. The input is a list of container ID numbers, one per line, wi
 - Python ints do not overflow, so a large product is fine.
 - Ignore blank trailing lines when parsing.
 - Detail order: p1's expected detail is IDs in descending value (76, 57, 43). p2's "IDs 45, 78, 55" is neither sorted by value nor by count, so the example check may mismatch on order alone; compare the answer first.
+
+## Reference write-up
+- https://advent-of-code.xavd.id/writeups/2026/day/1/ (contains solution spoilers)
