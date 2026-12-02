@@ -1,7 +1,7 @@
 https://adventofcode.com/2026/day/2
 
 ## Summary
-Day 2: Fulminating Farmland. A robot follows waypoints that repeat in a fixed cycle of six colors: r, o, y, g, b, v. It starts on a red waypoint. Each character of your input is an instruction naming the next color to visit, and the robot always goes to the very next waypoint of that color. Add up the distance travelled across the whole program.
+Day 2: Fulminating Farmland. A robot follows waypoints that repeat in a fixed cycle of six colors: r, o, y, g, b, v. It starts on a red waypoint. Each character of your input is an instruction naming the next color to visit, and the robot always goes to the very next waypoint of that color. Part 1 adds up the distance travelled across the whole program. Part 2 lets the Elves rearrange the letters of the program first, always giving the robot the instruction that moves it furthest, and asks for the total distance of that rearranged program.
 
 ## Part 1
 - Task: total distance the robot travels for the full program.
