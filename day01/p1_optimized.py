@@ -1,6 +1,5 @@
 import sys
-from collections import Counter
-from math import prod
+import heapq
 
 EXPECTED_EXAMPLE = 186276  # answer the puzzle gives for example.txt
 EXPECTED_DETAIL = "IDs 76, 57, 43"  # optional extra the puzzle shows, e.g. "IDs 76, 57, 43"
@@ -12,9 +11,15 @@ with open(file_name) as f:
 
 
 def solve(lines):
-    top = [i for i, _ in Counter(lines).most_common(3)]
-    ids = sorted(map(int, top), reverse=True)
-    return prod(ids), "IDs " + ", ".join(map(str, ids))
+    numbers = [int(line) for line in lines]
+    hashmap = {}
+    for number in numbers:
+        hashmap[number] = hashmap.get(number, 0) + 1
+    # top 3 by count without sorting every distinct id
+    hashmap = heapq.nlargest(3, hashmap.items(), key=lambda x: x[1])
+    #print(f"debug hashmap: {hashmap}")
+    top_ids = sorted((item[0] for item in hashmap), reverse=True)
+    return top_ids[0] * top_ids[1] * top_ids[2], f"IDs {top_ids[0]}, {top_ids[1]}, {top_ids[2]}"
 
 
 result = solve(lines)
