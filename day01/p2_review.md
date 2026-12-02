@@ -1,30 +1,33 @@
 # Day 1 part 2 - review
 
-Files: `p2.py` (yours), `p2_optimized.py` (rewrite). See `p1_review.md` for the shared points.
+Files: `p2.py` (yours), `p2_optimized.py` (your code with the optimization applied). See `p1_review.md` for the shared points.
 
-## Optimizations in p2_optimized.py
-- `Counter(lines)` replaces the manual count loop and skips the `int()` pass; only the 3 winners are converted. Same caveat as p1: assumes no "07" vs "7" variants.
-- `heapq.nsmallest(3, counts, key=counts.get)` replaces sorting all distinct IDs. O(n log k) vs O(n log n), and ties go to first-seen, same as your stable sort.
-- `math.prod` and `", ".join(...)` replace the hard-coded index multiply and string.
-- Debug print and dead code removed.
-- At 1988 lines, all versions run instantly. The gain is clarity.
+## What changed (and only this)
+```
+yours:      hashmap = sorted(hashmap.items(), key=lambda x: x[1], reverse=False)
+            top_ids = sorted((item[0] for item in hashmap[:3]), reverse=True)
+optimized:  hashmap = heapq.nsmallest(3, hashmap.items(), key=lambda x: x[1])
+            top_ids = sorted((item[0] for item in hashmap), reverse=True)
+```
+- `heapq.nsmallest(k, ...)` equals `sorted(...)[:k]`, including tie order (first-seen wins), so the answer is identical.
+- Leftover TODO comments, the dead second `return None`, and the debug print are cleaned up. The example's `EXPECTED_DETAIL` is `"IDs 78, 55, 45"` (same IDs as the puzzle, in descending order).
+
+## Complexity
+- Same as part 1: O(n + m log m) for yours, O(n + m) for the optimized one. IDs are 3-digit, so it is instant either way.
 
 ## Critique of your solution
 What works:
-- Correct, accepted answer 69086280.
-- Reusing the p1 pipeline (parse, count, sort, take 3) and changing only the sort direction is exactly the right diff between parts.
-- Ties are safe on this input: the lowest counts are 1, 1, 2, 3, 3, so the three smallest are unambiguous (the third-place count 2 is unique).
+- Correct, accepted 69086280.
+- Reusing the p1 pipeline and changing only the sort direction is exactly the right diff between parts.
+- Ties are safe on this input: the lowest counts are 1, 1, 2, 3, 3, so the three smallest are unambiguous.
 
 What to improve:
-- Example check mismatches: your detail prints `IDs 78, 55, 45` (descending value) but the puzzle shows `IDs 45, 78, 55`. The answer is right, only the order differs. Either match the puzzle's order or compare the IDs as a set.
-- `reverse=False` is the default, so the argument is redundant. The `#other ordering` comment is the only signal of what changed; a clearer comment ("ascending: least common first") would help.
-- Dead code: the second `return None` after your real return never runs.
-- Leftover `# TODO` comment and the debug print of the whole sorted dict.
-- Same style notes as p1: sorting every distinct ID to take 3, `x[1]`/`item[0]` indexing, hard-coded `top_ids[0] * top_ids[1] * top_ids[2]`.
-- The variable name `top_ids` is misleading in part 2, since these are the least common IDs. `bottom_ids` or `rare_ids` reads better.
-- p1 and p2 now duplicate the whole parse/count/sort block. Not worth abstracting for AoC, but a shared `rank(lines)` helper would remove the copy if you want.
+- Example check mismatch: your detail prints `IDs 78, 55, 45` but the puzzle shows `IDs 45, 78, 55`. The answer is right, only the order differs.
+- `reverse=False` is the default; `#other ordering` is the only hint of what changed. A clearer comment ("ascending: least common first") helps.
+- Dead code: the second `return None` never runs.
+- `top_ids` is a misleading name in part 2 (these are the least common).
+- p1 and p2 duplicate the parse/count block. Not worth abstracting for AoC.
 
 ## Takeaways
-- The only change between parts was which end of the ranking. If the two parts differ by one flag, one function with a parameter (`most` / `least`) is a fair design.
-- When the puzzle shows detail in a specific order, either match it or compare as sets so the example check does not fail on formatting.
-- Clean up debug prints and dead returns before committing.
+- If two parts differ by one flag, one function with a parameter is a fair design.
+- When the puzzle shows detail in a specific order, match it or compare as sets.
