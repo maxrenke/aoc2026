@@ -18,15 +18,29 @@ def solve(lines):
     print(f"rows: {rows}, cols: {cols}")
     for line in lines:
         print(" ".join(line))
+    # reused from p1: collect trees, now across the whole grid as (row, col)
+    trees = []
     for r in range(rows):
-        # reused from p1: trees in this row
-        trees = []
         for c in range(cols):
             if lines[r][c] == '#':
-                trees.append(c)
-        print(f"row: {r}, trees: {trees}")
-        # TODO: your logic here (what differs from p1)
-        # add to total_squares
+                trees.append((r, c))
+    print(f"trees: {trees}")
+    for i in range(len(trees)):
+        for j in range(i + 1, len(trees)):
+            r1, c1 = trees[i]
+            r2, c2 = trees[j]
+            dr = r2 - r1
+            dc = c2 - c1
+            #print(f"edge: {trees[i]} -> {trees[j]}, dr: {dr}, dc: {dc}")
+            # quarter turn of (dr, dc) is (dc, -dr): same step from both ends
+            r3, c3 = r1 + dc, c1 - dr  # next to (r1, c1)
+            r4, c4 = r2 + dc, c2 - dr  # next to (r2, c2)
+            # check both corners are inside the grid and are trees
+            if 0 <= r3 < rows and 0 <= c3 < cols and 0 <= r4 < rows and 0 <= c4 < cols:
+                if lines[r3][c3] == '#' and lines[r4][c4] == '#':
+                    print(f"square: {trees[i]}, {trees[j]}, {(r3, c3)}, {(r4, c4)}")
+                    total_squares += 1
+    total_squares //= 2  # each square is found from two of its edges
     print(f"total_squares: {total_squares}")
     return total_squares
 
